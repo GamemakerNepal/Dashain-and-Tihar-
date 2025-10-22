@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>तिहार २०८२ - उज्यालो पर्व</title>
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at bottom, #050505, #000);
+      overflow: hidden;
+      color: white;
+      text-align: center;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    h1 {
+      margin-top: 30px;
+      font-size: 2.5em;
+      background: linear-gradient(45deg, #ffcc00, #ff6600, #ff0000);
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff6, 0 0 20px #fc0; }
+      to { text-shadow: 0 0 25px #f90, 0 0 40px #ff0; }
+    }
+
+    .lamp {
+      position: absolute;
+      width: 50px;
+      height: 80px;
+      border-radius: 50% 50% 15% 15%;
+      background: radial-gradient(circle at top, #ff9933, #993300);
+      box-shadow: 0 0 15px #ff6600;
+      animation: flicker 0.15s infinite;
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 0.9; box-shadow: 0 0 30px #ff9900; }
+      50% { opacity: 1; box-shadow: 0 0 50px #ff6600; }
+    }
+
+    /* .flame {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 35px;
+      background: radial-gradient(circle at 50% 20%, #ffff99, #ff6600, #b20b0b);
+      border-radius: 50% 50% 50% 50%;
+      animation: burn 0.12s infinite alternate;
+      filter: blur(0.5px); */
+    }
+
+    @keyframes burn {
+      0%, 100% { transform: translateX(-50%) scaleY(1); opacity: 0.95; }
+      50% { transform: translateX(-50%) scaleY(1.2); opacity: 0.8; }
+    }
+
+    .flower {
+      position: absolute;
+      bottom: 0;
+      width: 25px;
+      height: 25px;
+      background: radial-gradient(circle, pink, red);
+      border-radius: 50%;
+      animation: floatUp 8s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0); opacity: 1; }
+      100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎆 शुभ तिहार २०८२ 🎇</h1>
+  <audio id="tiharMusic" autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2023/02/21/audio_5cfb47a6cb.mp3?filename=festive-diwali-music-139101.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Create diyas (burning lamps)
+    for (let i = 0; i < 15; i++) {
+      const lamp = document.createElement('div');
+      lamp.classList.add('lamp');
+      lamp.style.left = Math.random() * 95 + 'vw';
+      lamp.style.top = (70 + Math.random() * 20) + 'vh';
+
+      const flame = document.createElement('div');
+      flame.classList.add('flame');
+      lamp.appendChild(flame);
+
+      document.body.appendChild(lamp);
+    }
+
+    // Floating flowers animation
+    for (let i = 0; i < 30; i++) {
+      const flower = document.createElement('div');
+      flower.classList.add('flower');
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.animationDuration = (5 + Math.random() * 6) + 's';
+      flower.style.background = `radial-gradient(circle, hsl(${Math.random()*360},70%,70%), hsl(${Math.random()*360},80%,50%))`;
+      document.body.appendChild(flower);
+    }
+  </script>
+</body>
+</html>
+           
